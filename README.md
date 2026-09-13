@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="Goodreads Search — Find the story. Understand the score." width="100%">
+  <img src="docs/assets/banner.png" alt="Goodreads Search — Find the story. Understand the score." width="100%">
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@ Built for the **MIR course at Sharif University of Technology**, it brings toget
 
 ## See it in action
 
-![Live Streamlit search interface showing a search for magic adventure](docs/assets/search-demo.png)
+![Live Streamlit search interface showing a search for magic adventure](docs/assets/search-demo.jpg)
 
 *A real search from the local app. Select a ranking method, adjust field weights, and inspect relevance scores and highlighted descriptions. Displayed timings vary by machine and query.*
 
@@ -118,9 +118,11 @@ flowchart LR
 
 **At query time**, the app corrects unfamiliar words against the corpus vocabulary, applies text preprocessing, scores candidate books in each field, and combines the results:
 
-$$
-\operatorname{score}(d,q) = \sum_{f\in\{\text{characters},\text{genres},\text{description}\}} w_f\,\operatorname{score}_f(d,q)
-$$
+<p align="center">
+  <strong>score(d, q) = ∑<sub>f ∈ F</sub> w<sub>f</sub> · score<sub>f</sub>(d, q)</strong>
+</p>
+
+Here, <strong>F = {characters, genres, description}</strong>.
 
 Weights are direct multipliers; they do not have to sum to one. Setting a field's weight to zero excludes its contribution. Titles and authors are displayed as metadata; they do not have their own retrieval indexes.
 
